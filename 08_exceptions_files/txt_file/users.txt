@@ -1,0 +1,5 @@
+Vadim,18,Cheboksary
+Alex,24,Moscow
+Max,19,Kazan
+Daniel,31,Samara
+
