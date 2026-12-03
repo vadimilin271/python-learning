@@ -1,4 +1,1 @@
-Python is easy
-Backend is interesting
-Files must be closed
-I learn every day
+Первый запускВторой запуск
