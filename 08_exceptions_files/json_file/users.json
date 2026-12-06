@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Vadim",
+        "age": "18",
+        "city": "Cheboksary"
+    },
+    {
+        "name": "Alex",
+        "age": "24",
+        "city": "Moscow"
+    },
+    {
+        "name": "Max",
+        "age": "19",
+        "city": "Kazan"
+    },
+    {
+        "name": "Daniel",
+        "age": "31",
+        "city": "Samara"
+    }
+]

@@ -1,0 +1,7 @@
+{
+  "name": "Vadim",
+  "age": 18,
+  "skills": ["Python", "SQL"],
+  "is_student": true,
+  "address": {"city": "Cheboksary", "zip": null}
+}
