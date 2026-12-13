@@ -53,3 +53,20 @@ try:
     response.raise_for_status()
 except requests.RequestException as e:
     print(f'запрос не найден, ошибка: {e}')
+
+#Пакет api_tools
+#Создай пакет с тремя модулями. Пиши и проверяй функции по одной.
+#client.py: fetch_users() делает запрос к https://jsonplaceholder.typicode.com/users с timeout=10, вызывает raise_for_status(), возвращает response.json(). При requests.RequestException выводит сообщение и возвращает пустой список.
+#storage.py: save_json(data, filename) и load_json(filename). Ты уже писал такие для задач: используй ту же логику с FileNotFoundError и JSONDecodeError.
+#report.py: get_cities(users) возвращает отсортированный список уникальных городов (в каждой записи есть вложенный словарь address с ключом city). emails_by_domain(users) возвращает словарь {домен: сколько раз встречается} (подсказка: email.split("@")).
+#Через __init__.py сделай так, чтобы все пять функций импортировались как from api_tools import fetch_users, ....
+#В packages.py: получи пользователей, сохрани в users_api.json, загрузи обратно, проверь равенство, выведи количество людей, города и домены. Затем замени адрес на заведомо неверный и убедись, что программа выводит сообщение, а не падает. Верни адрес обратно.
+from api_tools import fetch_users,save_json,load_json,get_cities,emails_by_domain
+
+users = fetch_users()
+save_json(users, "users_api.json")
+loaded_users = load_json("users_api.json")
+print(f'равенство {users == loaded_users}')
+print(f'длина {len(loaded_users)}')
+print(f'результат {get_cities(loaded_users)}')
+print(f'{emails_by_domain(loaded_users)}')
