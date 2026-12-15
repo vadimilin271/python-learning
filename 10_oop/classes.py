@@ -91,3 +91,21 @@ class C:
     def show(self):
         print(self.name)
 C("Alex").show()
+#Средняя: Товар
+#Создай класс Product(name, price, quantity=1):
+#Метод total() возвращает price * quantity.
+#Метод apply_discount(percent) уменьшает self.price на процент (ничего не возвращает).
+#__str__ возвращает строку вида Laptop: 1200.00 руб. x 2.
+class  Product:
+    def __init__(self,name, price, quantity=1):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+    def total(self):
+        return self.price * self.quantity
+    def apply_discount(self,percent):
+        self.price = self.price * (1 - percent / 100)
+    def __str__(self):
+        return f'{self.name}: {self.price:.2f} руб. x {self.quantity}'
+
+print(Product('Laptop',1200,2))
