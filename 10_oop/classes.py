@@ -1,0 +1,93 @@
+#Первый класс
+#Создай класс Car с атрибутами brand, model, year и методом info(), который печатает Toyota Camry, 2022.
+#Создай два объекта с разными данными, вызови info() у каждого, выведи отдельно атрибут year первого, измени year у второго и снова вызови info().
+#Убедись, что первый объект не изменился.
+class Car:
+    def __init__(self,brand,model,year):
+        self.brand = brand
+        self.model = model
+        self.year = year
+
+    def info(self):
+        print(f"{self.brand} {self.model}, {self.year}")
+
+car_1 = Car('Toyota','Camry',2022)
+car_2 = Car('Kia','Rio',2022)
+
+car_1.info()
+car_2.info()
+
+print(car_1.year)
+car_2.year = 2021
+
+car_1.info()
+car_2.info()
+
+#Методы с результатом
+#Создай класс Rectangle(width, height) с методами area() и perimeter(), которые возвращают значения (не печатают).
+#Создай три прямоугольника, для каждого выведи площадь и периметр.
+#Результат одного вызова area() сохрани в переменную и используй в выражении.
+class Rectangle():
+    def __init__(self,width,height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+    def perimeter(self):
+        return (self.height + self.width) * 2
+
+rectangle_1 = Rectangle(170,80)
+rectangle_2 = Rectangle(10,10)
+rectangle_3 = Rectangle(19,18)
+
+print(f'Площадь:\nТреуголник 1 :{rectangle_1.area()}см.\nТреуголник 2 :{rectangle_2.area()}см.\nТреуголник 3 :{rectangle_3.area()}см.')
+print(f"Периметр:\nТреуголник 1 :{rectangle_1.perimeter()}см.\nТреуголник 2 :{rectangle_2.perimeter()}см.\nТреуголник 3 :{rectangle_3.perimeter()}см.")
+
+sofa_area = rectangle_1.area()
+print(f'2 Дивана занимиают {sofa_area*2}см от площади всей комнаты')
+#Предскажи ошибку
+#Дан код. Для каждого из трёх случаев сначала предскажи в комментарии, какая ошибка будет, потом запусти (по одному), прочитай traceback и исправь:
+# Случай 1
+#class A:
+#    def hello():
+#        print("Привет")
+#A().hello()
+
+# Случай 2
+#class B:
+#    def __init__(self, name):
+#        name = name
+#b = B("Max")
+#print(b.name)
+
+# Случай 3
+#class C:
+#    def __init__(self, name):
+#        self.name = name
+#    def show(self):
+#        print(name)
+#C("Alex").show()
+#В случай 1 будет ошибка из-за того что нету функции __init__ и не передали self в функцию hello()
+#Вот исправленая версия
+class A:
+    def __init__(self):
+        pass
+    def hello(self):
+        print(f"Привет")
+A().hello()
+#В случай 2 в функции __init__ нету self. перед name
+#Вот исправленая версия
+class B:
+    def __init__(self, name):
+        self.name = name
+b = B("Max")
+print(b.name)
+#В случай 3 таже ситуация что в случае 2 , толко ошибка уже в функции в show(), нету self. перед name
+#Вот исправленая версия
+class C:
+    def __init__(self, name):
+        self.name = name
+    def show(self):
+        print(self.name)
+C("Alex").show()
