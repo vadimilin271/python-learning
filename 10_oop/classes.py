@@ -96,6 +96,8 @@ C("Alex").show()
 #Метод total() возвращает price * quantity.
 #Метод apply_discount(percent) уменьшает self.price на процент (ничего не возвращает).
 #__str__ возвращает строку вида Laptop: 1200.00 руб. x 2.
+#Сначала выведи объект через print без __str__ и посмотри на результат (потом раскомментируй __str__).
+#Создай два товара и убедись, что скидка на один не влияет на другой. Вызови total() до и после скидки.
 class  Product:
     def __init__(self,name, price, quantity=1):
         self.name = name
@@ -108,4 +110,13 @@ class  Product:
     def __str__(self):
         return f'{self.name}: {self.price:.2f} руб. x {self.quantity}'
 
-print(Product('Laptop',1200,2))
+product_1 = Product('Laptop', 1200, 2)
+product_2 = Product('Mouse', 500)
+
+print(product_1.total())
+print(product_2.total())
+
+product_1.apply_discount(10)
+
+print(product_1.total())
+print(product_2.total())
