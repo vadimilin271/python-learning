@@ -120,3 +120,80 @@ product_1.apply_discount(10)
 
 print(product_1.total())
 print(product_2.total())
+
+#Банковский счёт
+#Создай класс BankAccount(owner, balance=0):
+#deposit(amount): если сумма <= 0, raise ValueError("Сумма должна быть положительной"), иначе увеличивает баланс.
+#withdraw(amount): то же условие, плюс ValueError("Недостаточно средств"), если суммы не хватает.
+#__str__ возвращает Счёт Vadim: 1500.00 руб.
+#Вызови методы в try/except ValueError as e для двух разных счетов: нормальные операции, отрицательная сумма, снятие больше баланса.
+#После каждой операции выводи объект. Эту логику ты уже писал функцией withdraw(balance, amount).
+#В комментарии объясни, что стало удобнее: что больше не нужно передавать и возвращать баланс?
+class BankAccount:
+    def __init__(self,owner,balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self,amount):
+            if amount <= 0:
+                raise ValueError("Сумма должна быть положительной")
+            else:
+                self.balance+=amount
+
+    def withdraw(self,amount):
+        if amount <= 0:
+            raise ValueError("Сумма должна быть положительной")
+        elif self.balance < amount:
+            raise ValueError("Недостаточно средств")
+        else:
+            self.balance -= amount
+
+    def __str__(self):
+        return f"Счёт {self.owner}: {self.balance:.2f} руб."
+
+account_1 = BankAccount('Vadim',1000)
+account_2 = BankAccount('Max')
+print(account_1)
+print(account_2)
+
+try:
+    account_1.deposit(500)
+    print(account_1)
+except ValueError as e:
+    print(f'Ошибка: {e}')
+
+try:
+    account_1.withdraw(-200)
+    print(account_1)
+except ValueError as e:
+    print(f'Ошибка: {e}')
+
+try:
+    account_1.withdraw(12000)
+    print(account_1)
+except ValueError as e:
+    print(f'Ошибка: {e}')
+
+try:
+    account_2.deposit(500)
+    print(account_2)
+except ValueError as e:
+    print(f'Ошибка: {e}')
+
+try:
+    account_2.withdraw(-200)
+    print(account_2)
+except ValueError as e:
+    print(f'Ошибка: {e}')
+
+try:
+    account_2.withdraw(12000)
+    print(account_2)
+except ValueError as e:
+    print(f'Ошибка: {e}')
+
+print(account_1)
+print(account_2)
+# С классом работать гораздо проще: один раз прописываешь внутри всю логику,а потом просто создаёшь нужные счета (переменные) и вызываешь их методы.
+# Не приходится каждый раз таскать баланс за собой через аргументы и return,потому что каждый объект сам хранит и обновляет свои данные.
+
