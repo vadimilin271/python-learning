@@ -107,3 +107,170 @@ book_3.author.country = 'РСФСР'
 print(f'Название: {book_3.title}, автор: {book_3.author.name}, страна {book_3.author.country}')
 print(f'Название: {book_4.title}, автор: {book_4.author.name}, страна {book_4.author.country}')
 #потому что две переменные указывают на  один и тот же созданный объект и при смене страны в этом обекте уже читают обновленый значение
+
+#repr и список объектов
+#Возьми класс Product из прошлой темы. Создай список из трёх товаров и выведи print(products). Добавь __repr__ и выведи снова. Затем:
+#Выведи только товары дороже 500 (через цикл).
+#Отсортируй список по цене через sorted(products, key=lambda p: p.price). Про lambda не переживай: это короткая запись «возьми объект p и верни его цену», разберём позже.
+#Выведи isinstance(products[0], Product) и products[0].__dict__.
+class  Product:
+    def __init__(self,name, price, quantity=1):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+    def total(self):
+        return self.price * self.quantity
+
+    def apply_discount(self,percent):
+        self.price = self.price * (1 - percent / 100)
+
+    def __str__(self):
+        return f'{self.name}: {self.price:.2f} руб. x {self.quantity}'
+
+    def __repr__(self):
+        return f"Product({self.name!r},{self.price})"
+
+product_1 = Product('Laptop', 1200, 2)
+product_2 = Product('Mouse', 100)
+product_3 = Product('Keyboard', 200, 3)
+
+products = [product_1, product_2, product_3]
+
+print(products)
+
+for product in products:
+    if product.price > 500:
+        print(f'Товары дороже 500 руб.: ({product})')
+
+print(sorted(products, key=lambda p: p.price))
+print(isinstance(products[0], Product))
+print(products[0].__dict__)
+
+#Библиотека
+#Создай три класса и пиши по одному, проверяя каждый:
+#Book(title, author, year): атрибут is_available = True, метод __str__.
+#Reader(name): хранит список borrowed (пустой, создаётся в __init__).
+#Library(name): хранит список книг self.books. Методы:
+#add_book(book).
+#find(title) возвращает объект Book или None.
+#lend(title, reader): если книги нет, raise ValueError("Книга не найдена"); если она занята, raise ValueError("Книга уже выдана"); иначе помечает её недоступной и добавляет в reader.borrowed.
+#take_back(title, reader): возвращает книгу (проверь, что она действительно у этого читателя, иначе ValueError).
+#show() выводит все книги, у каждой пометка «в наличии» или «выдана».
+#В основной части: добавь четыре книги, создай двух читателей, выдай три книги (одну попробуй выдать второму читателю в try/except), верни одну, покажи состояние библиотеки и списки borrowed у обоих.
+#После этого сделай проверку: reader.borrowed[0] is library.find(...). Объясни в комментарии, почему результат True: в списке читателя тот же объект, что и в библиотеке, а не копия.
+class Book:
+    def __init__(self,title,author,year):
+        self.title = title
+        self.author = author
+        self.year = year
+        self.is_available = True
+
+    def __str__(self):
+        return f'Название: {self.title}, автор: {self.author}, год: {self.year}, в наличии: {self.is_available}'
+
+class Reader:
+    def __init__(self,name):
+        self.name = name
+        self.borrowed = []
+
+class Library:
+    def __init__(self,name):
+        self.name = name
+        self.books = []
+
+    def add_book(self,book):
+        self.books.append(book)
+
+    def find(self,title):
+        for book in self.books:
+            if book.title == title:
+                return book
+        return None
+
+    def lend(self,title,reader):
+        for book in self.books:
+            if book.title == title:
+                if not book.is_available:
+                    raise ValueError("Книга уже выдана")
+                book.is_available = False
+                return reader.borrowed.append(book)
+        raise ValueError("Книга не найдена")
+
+    def take_back(self,title, reader):
+        for book in reader.borrowed:
+            if book.title == title:
+                reader.borrowed.remove(book)
+                book.is_available = True
+                return
+        raise ValueError
+
+    def show(self):
+        for book in self.books:
+            if not book.is_available:
+                print(f'{book} выдана')
+            else:
+                print(f'{book} в наличии')
+
+book_1 = Book('Мастер и Маргарита','Михаил Булгаков',1967)
+book_2 = Book('Преступление и наказание','Фёдор Достоевский',1866)
+book_3 = Book('Пикник на обочине','Аркадий и Борис Стругацкие',1972)
+book_4 = Book('Герой нашего времени','Михаил Лермонтов',1840)
+
+reader_1 = Reader('Соколова Анна Сергеевна')
+reader_2 = Reader('Морозов Дмитрий Игоревич')
+
+lib = Library('Городская библиотека')
+lib.add_book(book_1)
+lib.add_book(book_2)
+lib.add_book(book_3)
+lib.add_book(book_4)
+
+lib.lend('Преступление и наказание', reader_2)
+lib.lend('Пикник на обочине',reader_1)
+lib.lend('Мастер и Маргарита', reader_1)
+
+try:
+    lib.lend('Мастер и Маргарита', reader_2)
+except ValueError as e:
+    print(f'Ошибка: {e}')
+
+lib.take_back('Мастер и Маргарита', reader_1)
+
+for book in reader_1.borrowed:
+    print(book)
+for book in reader_2.borrowed:
+    print(book)
+
+lib.show()
+
+print(reader_1.borrowed[0] is lib.find('Пикник на обочине'))
+#потому что результат метода ссылаются на одно и тоже и поэтому при сравнение выводит истину
+
+#Счётчик объектов
+#В классе Task из classes.py попробуй вместо ручного вычисления максимального id использовать общий счётчик класса next_id = 1,
+#который растёт при создании каждой задачи.
+#Подумай, что сломается, когда задачи загружаются из JSON уже со своими id (подсказка: счётчик нужно сдвинуть вперёд).
+#Это сложная мысль, не расстраивайся, если не получится: достаточно попробовать и описать в комментарии, что пошло не так.
+class Task:
+    next_id = 1
+    def __init__(self,title,done=False):
+        self.id = Task.next_id
+        self.title = title
+        self.done = done
+        Task.next_id += 1
+
+    def complete(self):
+        self.done = True
+
+    def __str__(self):
+        if self.done:
+            x = "[x]"
+            return f"{x} {self.id}. {self.title}"
+        else:
+            x = '[ ]'
+            return f"{x} {self.id}. {self.title}"
+
+    def to_dict(self):
+        return {'id':self.id,'title':self.title,'done':self.done }
+#сломается то ссылается и счетчик собьетсо и будет показывать не то что нужно
